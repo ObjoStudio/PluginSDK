@@ -1,6 +1,6 @@
-# Objo Plugin SDK 1.6.0
+# Objo Plugin SDK 1.7.0
 
-Download the `plugin-sdk-1.6.0.zip` release from
+Download the `plugin-sdk-1.7.0.zip` release from
 [ObjoStudio/PluginSDK](https://github.com/ObjoStudio/PluginSDK/releases), then
 extract it to a working folder. Authors need the .NET 10 SDK; plugin users need
 only Objo Studio and a `.objopackage` file. The SDK binaries are covered by
@@ -176,6 +176,41 @@ Return 0
 This prints `14 13 16`. The bridge copies the collection at each crossing.
 List-bearing packages require SDK contract 1.2.0 in Studio and the runtime.
 See the [list reference](https://docs.objo.dev/#/plugin-sdk/reference?id=list-signatures).
+
+## Take and return Vector2 (SDK 1.7.0)
+
+Use `ObjoVector2` in exported constructors, parameters, properties and results
+to exchange Objo's built-in `Vector2`, one value at a time or as an array or
+list. The value is copied at each crossing, in both directions.
+
+```csharp
+using Objo.Runtime.Abstractions;
+
+/// <summary>Keeps a position that Objo code can move.</summary>
+[ObjoExport]
+public sealed class Mover
+{
+    /// <summary>The position in metres.</summary>
+    public ObjoVector2 Position { get; set; }
+
+    /// <summary>The position after one second at the given velocity.</summary>
+    public ObjoVector2 Moved(ObjoVector2 velocity) =>
+        new(Position.X + velocity.X, Position.Y + velocity.Y);
+}
+```
+
+```objo
+Var mover As New Example.Mover
+mover.Position = New Vector2(1, 2)
+Var moved As Vector2 = mover.Moved(New Vector2(3, -1))
+Print(moved.X, moved.Y)
+```
+
+This prints `4 1`. The argument's `X` and `Y` are read on the way in and a new
+`Vector2` is created on the way out, so changing one side never changes the
+other. `Nothing` is not a valid `Vector2` argument. Vector2-bearing packages
+require SDK contract 1.3.0 in Studio and the runtime. See the
+[Vector2 reference](https://docs.objo.dev/#/plugin-sdk/reference?id=vector2-signatures).
 
 ## Where the documentation lives
 

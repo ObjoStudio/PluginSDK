@@ -588,6 +588,10 @@
             <summary>A Picture-valued plugin call reached a host without a
             registered Picture pixel adapter.</summary>
         </member>
+        <member name="F:Objo.Runtime.Abstractions.PluginDiagnosticCodes.HostVector2Unavailable">
+            <summary>A Vector2-valued plugin call reached a host runtime without the
+            built-in Vector2 class.</summary>
+        </member>
         <member name="T:Objo.Runtime.Abstractions.PluginContractException">
             <summary>
             Thrown when a plugin contract document cannot be parsed or fails validation.
@@ -1144,6 +1148,22 @@
             can be honoured by this engine's SDK contract. Packages declare the minimum
             SDK they require; hosts refuse anything needing a newer SDK and never
             refuse an older one.
+            </summary>
+        </member>
+        <member name="T:Objo.Runtime.Abstractions.ObjoVector2">
+            <summary>
+            A two-component vector at a plugin call boundary. The generator maps this
+            SDK marker to Objo's built-in mutable Vector2 class. An argument arrives as
+            a copy of its X and Y components, and a result becomes a new Vector2
+            instance in the host. Requires SDK contract 1.3.0.
+            </summary>
+        </member>
+        <member name="M:Objo.Runtime.Abstractions.ObjoVector2.#ctor(System.Double,System.Double)">
+            <summary>
+            A two-component vector at a plugin call boundary. The generator maps this
+            SDK marker to Objo's built-in mutable Vector2 class. An argument arrives as
+            a copy of its X and Y components, and a result becomes a new Vector2
+            instance in the host. Requires SDK contract 1.3.0.
             </summary>
         </member>
         <member name="T:Objo.Runtime.Abstractions.PackageLimits">
@@ -2023,6 +2043,9 @@
         <member name="M:Objo.Runtime.Abstractions.IPluginInvocation.GetColour(System.Int32)">
             <summary>Reads a Colour argument.</summary>
         </member>
+        <member name="M:Objo.Runtime.Abstractions.IPluginInvocation.GetVector2(System.Int32)">
+            <summary>Reads a Vector2 argument as a copy of its X and Y components. Requires SDK contract 1.3.0.</summary>
+        </member>
         <member name="M:Objo.Runtime.Abstractions.IPluginInvocation.GetObject(System.Int32)">
             <summary>Retains any Objo value as an opaque handle; Nothing becomes null.</summary>
         </member>
@@ -2057,6 +2080,9 @@
         <member name="M:Objo.Runtime.Abstractions.IPluginInvocation.GetColourArray(System.Int32)">
             <summary>Reads a Colour array argument as an owned copy.</summary>
         </member>
+        <member name="M:Objo.Runtime.Abstractions.IPluginInvocation.GetVector2Array(System.Int32)">
+            <summary>Reads a Vector2 array argument as an owned copy of its components. Requires SDK contract 1.3.0.</summary>
+        </member>
         <member name="M:Objo.Runtime.Abstractions.IPluginInvocation.GetInstanceArray``1(System.Int32)">
             <summary>Reads an array of opaque wrapper instances as an owned copy, or Nothing.</summary>
         </member>
@@ -2084,6 +2110,9 @@
         <member name="M:Objo.Runtime.Abstractions.IPluginInvocation.SetColourResult(Objo.Runtime.Abstractions.ObjoColour)">
             <summary>Returns a Colour to Objo.</summary>
         </member>
+        <member name="M:Objo.Runtime.Abstractions.IPluginInvocation.SetVector2Result(Objo.Runtime.Abstractions.ObjoVector2)">
+            <summary>Returns a new Vector2 instance to Objo. Requires SDK contract 1.3.0.</summary>
+        </member>
         <member name="M:Objo.Runtime.Abstractions.IPluginInvocation.SetObjectResult(Objo.Runtime.Abstractions.ObjoObject)">
             <summary>Returns the original value of a live handle from this runtime, or Nothing for null.</summary>
         </member>
@@ -2110,6 +2139,10 @@
         </member>
         <member name="M:Objo.Runtime.Abstractions.IPluginInvocation.SetColourArrayResult(Objo.Runtime.Abstractions.ObjoColour[])">
             <summary>Returns a Colour array to Objo.</summary>
+        </member>
+        <member name="M:Objo.Runtime.Abstractions.IPluginInvocation.SetVector2ArrayResult(Objo.Runtime.Abstractions.ObjoVector2[])">
+            <summary>Returns a Vector2 array to Objo; each element becomes a new Vector2
+            instance. Requires SDK contract 1.3.0.</summary>
         </member>
         <member name="M:Objo.Runtime.Abstractions.IPluginInvocation.SetInstanceArrayResult``1(``0[])">
             <summary>Returns an array of wrapped instances (or Nothing) to Objo.</summary>
